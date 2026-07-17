@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Estadísticas | DOPAMINA{% endblock %}
+{% block content %}
+<h1>Estadísticas</h1>
+<div class="summary">
+  <div class="card"><h3>Producción total del mes</h3><p>{{ monthly_production }}</p></div>
+  <div class="card"><h3>Producción promedio diaria</h3><p>{{ avg_daily }}</p></div>
+  <div class="card"><h3>Promedio turno Día</h3><p>{{ avg_day_shift }}</p></div>
+  <div class="card"><h3>Promedio turno Noche</h3><p>{{ avg_night_shift }}</p></div>
+  <div class="card"><h3>Mejor producción registrada</h3><p>{{ best_day }}</p></div>
+  <div class="card"><h3>Peor producción registrada</h3><p>{{ worst_day }}</p></div>
+  <div class="card"><h3>Días trabajados</h3><p>{{ days_registered }}</p></div>
+</div>
+{% endblock %}

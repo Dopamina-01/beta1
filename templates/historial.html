@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Historial | DOPAMINA{% endblock %}
+{% block content %}
+<h1>Historial</h1>
+<div class="card">
+  <form method="get">
+    <input name="search" value="{{ search }}" placeholder="Buscar fecha, mes, año o producción">
+    <input name="month" value="{{ month }}" placeholder="Mes">
+    <input name="year" value="{{ year }}" placeholder="Año">
+    <button type="submit">Buscar</button>
+  </form>
+</div>
+<div class="card">
+  <h3>Calendario rápido</h3>
+  <p>L  M  M  J  V  S  D</p>
+  <p>1  2  3  4  5  6  7</p>
+  <p class="muted">Se integrará un calendario interactivo en una siguiente iteración.</p>
+</div>
+<table>
+  <tr><th>Fecha</th><th>Turno Día</th><th>Turno Noche</th><th>Total Diario</th><th>Observaciones</th><th>Acciones</th></tr>
+  {% for record in records %}
+  <tr>
+    <td>{{ record.record_date }}</td>
+    <td>{{ record.day_shift }}</td>
+    <td>{{ record.night_shift }}</td>
+    <td>{{ record.total_daily }}</td>
+    <td>{{ record.observations or '—' }}</td>
+    <td>
+      <a href="/historial/{{ record.id }}/editar">Editar</a> ·
+      <form style="display:inline" method="post" action="/historial/{{ record.id }}/eliminar">
+        <button type="submit">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

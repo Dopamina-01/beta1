@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DOPAMINA{% endblock %}</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #07111f; color: #e5e7eb; }
+    .layout { display: flex; min-height: 100vh; }
+    aside { width: 250px; background: #0f172a; padding: 20px; border-right: 1px solid #1e293b; }
+    main { flex: 1; padding: 24px; }
+    nav a { display: block; color: #cbd5e1; text-decoration: none; padding: 10px 0; }
+    .card { background: #111827; padding: 16px; border-radius: 14px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    input, textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; margin-top: 6px; background: #0f172a; color: white; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid #1f2937; text-align: left; }
+    .muted { color: #94a3b8; }
+    @media (max-width: 768px) { .layout { flex-direction: column; } aside { width: 100%; border-right: none; border-bottom: 1px solid #1e293b; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h2>DOPAMINA</h2>
+      <nav>
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/historial">📅 Historial</a>
+        <a href="/estadisticas">📈 Estadísticas</a>
+        <a href="/comparativas">📊 Comparativas</a>
+        <a href="/exportaciones">📤 Exportaciones</a>
+        <a href="/configuracion">⚙ Configuración</a>
+      </nav>
+    </aside>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

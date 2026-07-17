@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Comparativas | DOPAMINA{% endblock %}
+{% block content %}
+<h1>Comparativas</h1>
+<div class="card">
+  <form method="get">
+    <label>Mes</label>
+    <input name="month" value="{{ selected_month }}" placeholder="Julio">
+    <label>Año</label>
+    <input name="year" value="{{ selected_year }}" placeholder="2026">
+    <button type="submit">Filtrar</button>
+  </form>
+</div>
+<div class="card">
+  <h3>Producción Día vs Noche</h3>
+  <div style="display:flex; gap:12px; align-items:flex-end; min-height:220px;">
+    {% for label, day, night, total in zip(labels, day_values, night_values, total_values) %}
+    <div style="flex:1; text-align:center;">
+      <div style="height:120px; display:flex; align-items:flex-end; justify-content:center; gap:4px;">
+        <div style="width:18px; height:{{ day * 0.8 }}px; background:#2563eb;"></div>
+        <div style="width:18px; height:{{ night * 0.8 }}px; background:#f59e0b;"></div>
+      </div>
+      <div class="muted" style="font-size:12px;">{{ label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="card">
+  <h3>Resumen del periodo</h3>
+  <p>Total registrado: {{ total_values|sum }}</p>
+  <p>Promedio diario: {{ (total_values|sum / total_values|length) if total_values else 0 }}</p>
+</div>
+{% endblock %}
